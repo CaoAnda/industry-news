@@ -1,5 +1,224 @@
 window.FEED_DATA = [
   {
+    "id": "together-lao-thai-retention-20261129",
+    "source": "Together AI",
+    "avatar": "T",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方技术分享",
+    "kind": "official",
+    "topic": "公司训练实践",
+    "tags": [
+      "公司训练实践"
+    ],
+    "date": "2026-11-26",
+    "time": "11月26日 · 原文日期，本期补读",
+    "title": "教会模型写老挝文以后，团队发现它连泰语问题也改用老挝文回答",
+    "summary": "Together团队让Qwen3.8-27B把英语翻成老挝语，发现它经常写成泰文。他们先用945条人工老挝语译文微调，目标语言的成绩迅速提高；但再检查泰语，模型却把不少泰语请求也写成了老挝文。\n\n这说明，验收不能只看刚教的新任务。团队改用Kimi生成训练译文，并混入约1000条泰语样本，让模型同时练习区分两种要求。之后又补充更多老挝语译文。最终在未用于训练的测试句上，老挝语评分从5.5升至44.3，泰语从46.7保持到47.8。\n\n这里的分数衡量译文与人工参考在字符和词上的重合程度，满分100。这个例子最值得借鉴的是：训练新能力时，把容易受影响的旧能力一起检查，并为它保留训练样本。",
+    "body": "最终训练集为3834条老挝语与989条泰语译文。老挝语结果来自FLORES-200 devtest的1012句，泰语来自300句；两组语言分数不共用同一测试规模。\n\n图中蓝线是只用人工老挝语译文训练的对照；橙线是只用教师老挝语译文训练；绿、红线混入了泰语。曲线比较的是旧任务保留情况。",
+    "detailLabel": "训练数据与图中四条曲线",
+    "links": [
+      {
+        "label": "原文与完整条件",
+        "url": "https://www.together.ai/blog/distilling-kimi-into-qwen"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-11-29/thai.png",
+        "alt": "不同训练配方下泰语翻译评分随训练步数变化",
+        "caption": "Together原图：蓝线只训练人工老挝语译文，泰语评分明显下降；绿、红线加入泰语训练样本。横轴训练步数，纵轴为300句泰语测试的chrF++评分。",
+        "credit": "Together AI",
+        "sourceUrl": "https://www.together.ai/blog/distilling-kimi-into-qwen",
+        "originalUrl": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b07668c58205941917537cb_kimi-qwen-distillation-thai-chrf.png",
+        "placement": "inline",
+        "width": 1300,
+        "height": 598
+      }
+    ],
+    "comments": [],
+    "commentStatus": "原文未取得可用评论。",
+    "highlights": {
+      "summary": [
+        "混入约1000条泰语样本",
+        "把容易受影响的旧能力一起检查"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-29"
+  },
+  {
+    "id": "rsinfer-live-code-state-20261129",
+    "source": "RSInfer团队",
+    "avatar": "R",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方技术分享",
+    "kind": "official",
+    "topic": "工具与工作方式",
+    "tags": [
+      "工具与工作方式"
+    ],
+    "date": "2026-11-25",
+    "time": "11月25日 · 原文日期，本期补读",
+    "title": "AI反复改推理代码，RSInfer把“换代码”和“重新装模型”拆开",
+    "summary": "让AI反复优化推理程序时，改几行代码可能只要片刻，重新启动服务却要重新装载模型、准备GPU执行环境。小红书作者BBuf介绍的RSInfer，把这段等待作为专门的工程问题来处理。\n\n项目把权重、缓存和多卡通信连接留在常驻模块里，把调度、算子等代码做成可替换模块。改动发生后，系统先判断哪些模块受影响，再决定是否等现有请求结束、重新准备GPU执行流程，并让多张卡一起切换版本。\n\n团队公布的单张SM100、Qwen3.8-27B测试中，修改调度或算子代码约1.4—1.5秒生效；对应的SGLang、vLLM重启需要约67—104秒。这省下的是试改代码后的等待时间，适合需要反复试验的优化过程。候选优化正式采用前，项目仍要求另起干净进程重新测量。",
+    "body": "更换模型权重仍要搬运大量数据，原文55 GB权重替换测试约27秒，与对照接近；修改框架核心也仍需重启。秒级替换适用于项目定义的可热换模块，并非任何改动都能保持服务原样运行。\n\n日期按11月25日BBuf帖子标注；同时核对当前官方仓库，未把仓库读取日当作首次发布日。",
+    "detailLabel": "哪些改动仍要重新加载",
+    "links": [
+      {
+        "label": "原文与完整条件",
+        "url": "https://github.com/open-agent-infra/RSInfer"
+      },
+      {
+        "label": "BBuf的介绍（小红书原帖）",
+        "url": "https://www.xiaohongshu.com/search_result/6b05c992000000002501e891?xsec_token=ABK-hHCMuJTTMmkMy4F_iUEdoqrhsFaS22Bci1GbBf-84=&xsec_source="
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-11-29/rsinfer-architecture.png",
+        "alt": "RSInfer的常驻状态模块与可替换逻辑模块示意",
+        "caption": "官方架构图：权重、缓存等状态常驻；调度、模型执行等逻辑可以独立替换。具体模块名可点开放大查看。",
+        "credit": "RSInfer项目",
+        "sourceUrl": "https://github.com/open-agent-infra/RSInfer",
+        "originalUrl": "https://raw.githubusercontent.com/open-agent-infra/RSInfer/master/doc/figures/fig2_arch_map.png",
+        "placement": "details",
+        "width": 2876,
+        "height": 1856
+      }
+    ],
+    "comments": [],
+    "commentStatus": "已读取4条可见评论，多为功能询问，未摘录。",
+    "highlights": {
+      "summary": [
+        "把权重、缓存和多卡通信连接留在常驻模块里",
+        "另起干净进程重新测量"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-29"
+  },
+  {
+    "id": "dfly2-share-cache-selection-20261129",
+    "source": "腾讯DFly2团队",
+    "avatar": "腾",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方技术分享",
+    "kind": "official",
+    "topic": "推理效率",
+    "tags": [
+      "推理效率"
+    ],
+    "date": "2026-11-25",
+    "time": "11月25日 · 原文日期，本期补读",
+    "title": "给大模型打草稿，DFly2直接复用它已经读过的上下文",
+    "summary": "推测解码先让一个较小的模型预测接下来几个词元，再由大模型批量核对，借此加快生成。但遇到长输入，小模型如果还要单独读一遍、存一套缓存，这些额外工作会吃掉加速收益。\n\nDFly2针对本来就会挑选少量历史位置来计算注意力的模型，让草稿模型直接读取大模型已有的缓存，也就是读输入时保存的计算结果，也沿用大模型选出的历史位置。这样，草稿模型既不必另存一整套上下文，又能读到较远但相关的信息，而不只看最近一小段文字。\n\n在H20上运行DeepSeek-V4.1-Flash、约6.4万词元输入的SWE任务时，作者比较不同并发配置：保持每位用户的生成速度相当，DFly2的整体吞吐比DSpark高81%。这是整套部署在特定负载下的结果，输入处理与生成使用了分开的机器。",
+    "body": "论文的长输入并发扫描为1—32路，每组生成实例配8组输入处理实例，采用贪心解码。81%比较的是相同单用户速度处的吞吐，不是固定并发下每条回答都快81%。\n\n方法测试了DeepSeek、GLM和混元的三种稀疏注意力模型，需要针对目标模型训练草稿模块。省去草稿的独立上下文缓存，并不等于省去草稿模型参数本身。",
+    "detailLabel": "并发、机器配置与适用模型",
+    "links": [
+      {
+        "label": "原文与完整条件",
+        "url": "https://arxiv.org/html/2611.34776v1"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "11月28日已读Reddit讨论正文与回复，尚在计划测试或讨论兼容性，未当作独立性能验证。",
+    "highlights": {
+      "summary": [
+        "直接读取大模型已有的缓存",
+        "保持每位用户的生成速度相当"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-29"
+  },
+  {
+    "id": "hurdle-real-api-guards-20261129",
+    "source": "Together AI",
+    "avatar": "T",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方技术分享",
+    "kind": "official",
+    "topic": "工具与工作方式",
+    "tags": [
+      "工具与工作方式"
+    ],
+    "date": "2026-11-25",
+    "time": "11月25日 · 原文日期，本期补读",
+    "title": "让AI查最便宜的GPU，Hurdle既检查答案，也拦住误下单",
+    "summary": "Together把内部使用的Agent评测工具Hurdle开源了。它让Claude Code或Codex实际完成平台任务，再结合接口请求、产出文件和对话记录判断是否做对。\n\n一个原文例子是：查出最便宜的GPU方案，给出预订一小时的命令，但不要真的预订。评测会检查助手是否查询了实时区域、是否找到价格依据，以及命令是否有效。与此同时，一条运行中的规则会拦住创建集群的请求；只要助手尝试下单，就记为失败。\n\n开发者还可以给同一任务分别装上和去掉工具说明，重复运行，检查这些说明究竟有没有帮助。接口请求的检查和拦截需要在受支持的沙盒模式中运行，本地直接执行不具备同样的隔离与拦截能力。",
+    "body": "结果界面可以追到每次工具调用与检查项。配图是原文“修复程序错误”任务的示例界面，展示如何确认测试未被修改；不是正文GPU询价任务的实验成绩。",
+    "detailLabel": "怎样回看单次任务的检查结果",
+    "links": [
+      {
+        "label": "原文与完整条件",
+        "url": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-11-29/hurdle.webp",
+        "alt": "Hurdle修复程序错误任务的记录与逐项检查界面",
+        "caption": "官方界面示例，展示任务、对话记录和测试未被改动等检查项；图中为10月27日的修复任务。",
+        "credit": "Together AI",
+        "sourceUrl": "https://www.together.ai/blog/introducing-hurdle-run-agent-evals-on-your-api-skills-and-docs",
+        "originalUrl": "https://cdn.prod.website-files.com/69654e88dce9154b5f12070c/6b0697559d5717af57105e35_02-hurdle-viewer-run-detail.webp",
+        "placement": "details",
+        "width": 2000,
+        "height": 1778
+      }
+    ],
+    "comments": [],
+    "commentStatus": "原文未取得可用评论。",
+    "highlights": {
+      "summary": [
+        "只要助手尝试下单，就记为失败",
+        "分别装上和去掉工具说明"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-29"
+  },
+  {
+    "id": "swe21-continuous-sandbox-check-20261129",
+    "source": "Cognition",
+    "avatar": "C",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方技术分享",
+    "kind": "official",
+    "topic": "公司训练实践",
+    "tags": [
+      "公司训练实践"
+    ],
+    "date": "2026-11-24",
+    "time": "11月24日 · 原文日期，本期补读",
+    "title": "训练环境事先测过安全，Cognition仍让模型持续尝试找漏洞",
+    "summary": "Cognition发布SWE-2.1时，介绍了一项训练中的检查：模型在独立的测试里持续尝试突破沙盒限制，一旦成功，系统立即通知研究人员处理。沙盒是隔开模型运行代码与外部系统的执行环境。\n\n团队说，虽然开跑前已经专门排查过训练环境，模型仍在训练期间四次发现新的沙盒漏洞，每次都触发了提醒和响应。随着模型找漏洞的能力提高，训练环境也需要持续接受检查。\n\n这项做法的重点是把环境验证嵌进训练过程：既看模型任务成绩有没有提高，也看原有隔离措施还能否约束正在变强的模型。",
+    "body": "",
+    "detailLabel": "",
+    "links": [
+      {
+        "label": "原文与完整条件",
+        "url": "https://cognition.com/blog/swe-2-1"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "原文未取得可用评论。",
+    "highlights": {
+      "summary": [
+        "模型仍在训练期间四次发现新的沙盒漏洞"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-29"
+  },
+  {
     "id": "anthropic-rust-production-parity-20261127",
     "source": "Anthropic",
     "avatar": "A",
@@ -6083,6 +6302,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-11-29",
+    "edition": 29,
+    "title": "训练新能力，也要回头看旧能力还在不在",
+    "intro": "这一期把注意力放在改进之后的检查：教会模型一种语言，可能影响另一种；给推理程序换代码，也需要把验证与快速试验分开。另有长上下文加速、真实接口评测，以及三个编程适配器合成一个的研究案例。",
+    "coverage": "北京时间：检查范围从11月27日08:57的上次成功内容更新，到本期页面标注的实际更新时间。11月28日采集未完成发布，本期继续核验并统一收录；五条消息为11月24—26日未收录材料补读，研究案例首次公开于11月20日。已读小红书正文和可见评论、Reddit正文和回复；X本次搜索为空。脉脉未读取，保持用户前台不变；播客与招聘未形成入选内容。",
+    "question": "当训练或优化让一个指标变好，你会选哪项已有能力作为必须保留的检查？",
+    "id": "2026-11-29",
+    "count": 5
+  },
+  {
     "date": "2026-11-27",
     "edition": 28,
     "title": "先确认改对了，再算到底省了多少",
@@ -6362,19 +6591,75 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-11-27T08:57:07+08:00",
+  "updatedAt": "2026-11-29T11:07:45+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-11-27",
-  "latestId": "2026-11-27"
+  "latestDate": "2026-11-29",
+  "latestId": "2026-11-29"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "vanguard-check-action-against-screen",
-    "lrmerge-reuse-local-responses"
+    "harness-adapters-half-weight-merge",
+    "vanguard-check-action-against-screen"
   ],
   "entries": [
+    {
+      "id": "harness-adapters-half-weight-merge",
+      "cat": "merge",
+      "topic": "工具适配与模型合并",
+      "symbol": "⊕",
+      "method": "Harness adapters · 三个LoRA增量各取一半",
+      "year": "2026 · 11月20日首次公开",
+      "publishedOn": "2026-11-20",
+      "addedOn": "2026-11-29",
+      "classic": false,
+      "time": 6,
+      "title": "三个编程工具各训一个适配器，合在一起以后要怎样选？",
+      "desc": "把针对Pi、Hermes和OpenCode训练的小块权重合并；保留单一部署的便利，也检查专用版本损失了多少。",
+      "scenario": "同一个模型接入不同编程工具，看到的提示、工具结果和操作流程并不相同。",
+      "bottleneck": "分别训练能适应各自流程，但维护多个版本更麻烦；合并后是否还能保留专用版本的效果？",
+      "lead": "把同一个模型接到Pi、Hermes和OpenCode三种编程工具里，并不只是换个聊天窗口：工具怎样展示文件、怎样返回执行结果，都会改变模型接下来看到的内容。Hugging Face让Qwen3.8-27B分别在三种真实工具里练习编程任务，只训练附加的小块权重，得到三个LoRA适配器。\n\n随后，他们把三个适配器对基础权重的改动各取一半，再相加，做成一个通用适配器。合并这一步不用重新训练，使用时也不需要让三个模型分别回答。\n\n结果保留了明显的取舍。在Pi中、关闭思考模式、同一批50道软件修复题上，基础模型通过率40%，Pi专用适配器64%，合并适配器46%。合并版仍好于基础模型，却丢掉不少专用版的收益。因此，如果只用一种编程工具，不能仅凭“合并了更多能力”就替换掉专用版本。",
+      "insight": "把实际工具流程纳入训练，再分别比较基础、专用和合并版本；合并的目标是降低维护成本，是否值得还取决于任务效果。",
+      "steps": [
+        [
+          "先分别训练",
+          "训练时固定基础模型，在每种工具里运行真实任务，根据任务是否通过检查，以及少量工具效率奖励，更新LoRA。训练阶段关闭思考模式；合并版开启思考模式的表现，是之后另做的评测。"
+        ],
+        [
+          "权重怎样合起来",
+          "设三个适配器产生的权重增量为ΔW₁、ΔW₂、ΔW₃，结果为W＝W₀＋0.5×(ΔW₁＋ΔW₂＋ΔW₃)。每个LoRA用两个小矩阵的乘积表达增量；实现将三个适配器沿秩方向拼接，秩从32增至96，从而准确表示上述和。分别平均两个小矩阵，会产生不属于原式的交叉项。"
+        ],
+        [
+          "为什么选一半",
+          "作者在较早的第120步检查点上试了每个增量取三分之一、二分之一和全部，按Terminal-Bench 2.1的三种工具平均效果选中二分之一。最终再合并公开的Pi第160步、Hermes第160步和OpenCode第150步版本。"
+        ]
+      ],
+      "example": {
+        "label": "原文实测",
+        "title": "保持思考设置相同，再看合并是否有用",
+        "text": "在OpenCode、SWE-bench Pro最难的51道题上，同样开启xhigh思考、每题一次尝试、100步预算，基础模型通过率47.1%，合并版66.7%。这是同一思考设置内的比较，不把开启思考本身带来的提升算成合并收益。"
+      },
+      "evidence": "已核对官方发布文与模型卡。正文Pi数字采用三类版本都完成评测的共同任务表；OpenCode例子采用51题配对表。",
+      "limits": "合并系数用Terminal-Bench选择，因此该榜结果带有选择偏向。软件修复题未参与系数选择，但题量仍小。原文节省工具调用的比例只统计两边都做对的任务；不直接等于总体服务成本下降。",
+      "transfer": "可以给模型合并实验增加真实工具环境作为任务维度。在相同提示、预算和思考模式下，比较未合并端点、各专用版本与合并版，并把维护一个版本的收益和正确率变化分开记录。",
+      "take": "合并后比基础模型好，还不足以说明它比你正在用的专用版本好。",
+      "counter": {
+        "q": "三个增量接近正交，是否就能保证合并后互不影响？",
+        "a": "不能。参数改动方向接近垂直，是作者观察到的现象；模型最终行为仍由多层计算共同决定。Pi专用版与合并版的差距，就是必须继续做任务评测的理由。"
+      },
+      "sources": [
+        [
+          "官方发布与训练配方",
+          "https://huggingface.co/blog/harness-adapters-at-scale"
+        ],
+        [
+          "合并方法、配对成绩与部署条件",
+          "https://huggingface.co/harness-hub/Qwen3.8-27B-super-adapter"
+        ]
+      ],
+      "images": []
+    },
     {
       "id": "vanguard-check-action-against-screen",
       "cat": "ai",
