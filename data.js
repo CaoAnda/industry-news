@@ -1,5 +1,172 @@
 window.FEED_DATA = [
   {
+    "id": "vllm-image-number-order-20261130",
+    "source": "vLLM",
+    "avatar": "v",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "推理服务故障修复",
+    "tags": [
+      "推理服务故障修复"
+    ],
+    "date": "2026-11-29",
+    "time": "11月29日 · 原始资料日期",
+    "title": "两张图片顺序写反，vLLM曾把图片内容配给错误的位置",
+    "summary": "给模型两张图片，提示里先写“图片2”，再写“图片1”，图片编号理应仍指向原来的图片。vLLM昨天合并的修复处理了一个例外：Phi系列中使用不同编号图片标记的模型，可能把图片内容与提示位置配错。\n\n问题出在两段程序采用不同的顺序。前一段按图片标记在提示里出现的先后记录位置，后一段却按上传图片的编号取内容。两张图片大小相同时，错误可能悄悄变成内容互换；大小不同时，图片生成的特征数量对不上预留位置，还会让推理引擎报错退出。\n\n修复把位置记录重新按图片编号排列，同时保留每张图片实际出现的位置。开发者增加了“图片2在前、图片1在后”的测试。多模态服务验收时，这类测试能检查输入在程序之间有没有配对正确，不能只看模型最终有没有生成文字。",
+    "body": "原帖在A100与CPU上报告两个针对性测试从失败变为通过，并给出A100端到端复现。修复涉及按词元匹配图片标记的路径；文字回退路径仍有其他顺序限制。该改动已合入主分支，未核实进入哪个正式发行版。",
+    "detailLabel": "测试覆盖与版本范围",
+    "links": [
+      {
+        "label": "原文与验证条件",
+        "url": "https://github.com/vllm-project/vllm/pull/70480"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "前一段按图片标记在提示里出现的先后记录位置",
+        "后一段却按上传图片的编号取内容"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-30"
+  },
+  {
+    "id": "openset-cpu-memory-tradeoff-20261130",
+    "source": "Open Set Labs",
+    "avatar": "O",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "部署成本与取舍",
+    "tags": [
+      "部署成本与取舍"
+    ],
+    "date": "2026-11-27",
+    "time": "11月27日 · 原始资料日期",
+    "title": "8 GB内存跑27B模型，能跑多快还取决于留多少空间给上下文",
+    "summary": "Open Set Labs本周公开的openset-llm，把高度压缩的Bonsai-2-27B模型放到没有GPU的机器上运行。它既改了CPU计算程序，也让模型先预测几个后续词元，再批量核对。团队在支持AVX-512指令的8核、8 GB Intel Ice Lake云机器上，测得单用户生成约17—20词元/秒；这是关闭思考模式、固定测试提示下的结果。\n\n更值得看的是内存取舍：默认上下文约4000词元，读满后只剩约0.2 GB空闲。输入继续变长，预测草稿所需的状态就可能挤不下。程序因此会在小内存机器上自动关闭这项预测加速，把空间让给上下文。\n\n同样，装上一个319 MB的OpenCode适配器后，作者的8 GB测试机器耗尽了可用内存；关闭预测加速后才留下约0.93 GB。部署时要一起算模型、上下文和附加适配器的占用，单看模型文件能否装下还不够。",
+    "body": "项目11月25日首次公开，11月27日加入更多CPU支持及安装改进，本期补读。图中对照使用同一模型文件、同一批提示与各引擎最快设置：本引擎默认启用预测加速，另列关闭加速的结果。普通聊天速度会随内容变化。\n\n当前只支持这一款三值压缩模型，Linux x86-64/WSL2；17—20的速度依赖所测服务器CPU，不能直接套到普通笔记本。适配器测试只有6条提示，未评估它是否提高该压缩模型的任务效果。",
+    "detailLabel": "CPU、模型与适配器的测试条件",
+    "links": [
+      {
+        "label": "原文与验证条件",
+        "url": "https://github.com/opensetlabs/openset-llm"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-11-30/cpu-speed.png",
+        "alt": "同一压缩模型在CPU上使用不同引擎的生成速度",
+        "caption": "项目原图：两次不同云机器测试的速度范围。第一行启用预测加速，第二行关闭；其余为同模型的两个对照引擎。",
+        "credit": "Open Set Labs",
+        "sourceUrl": "https://github.com/opensetlabs/openset-llm",
+        "originalUrl": "https://raw.githubusercontent.com/opensetlabs/openset-llm/main/docs/speed.svg",
+        "placement": "details",
+        "width": 1600,
+        "height": 640
+      }
+    ],
+    "comments": [],
+    "commentStatus": "OpenCLI两次超时后，通过公开网页读到原帖与回复。原帖把对照模型误当成支持模型；已以官方说明核对，未摘录该误解。",
+    "highlights": {
+      "summary": [
+        "把空间让给上下文",
+        "一起算模型、上下文和附加适配器的占用"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-30"
+  },
+  {
+    "id": "laminar-pack-old-trajectories-20261130",
+    "source": "verl / Laminar团队",
+    "avatar": "v",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "训练系统实践",
+    "tags": [
+      "训练系统实践"
+    ],
+    "date": "2026-11-20",
+    "time": "11月20日 · 原始资料日期",
+    "title": "长任务还没做完，Laminar把旧版本任务集中起来，腾出机器接新模型",
+    "summary": "训练编程助手时，有的任务几步就完成，有的要反复改代码、跑测试。模型权重更新后，长任务如果还在使用旧版本，直接换权重会打断它原来的计算；让整批机器都等它，又会浪费空闲GPU。\n\nLaminar新公开的工程方案允许不同推理副本各自更新：一条任务从头到尾使用同一版本。剩下的旧任务变少时，系统把它们集中到更少的同版本副本上，让腾出来的副本加载新权重。已经生成的文字会保留，用于继续被中断的步骤。\n\n在编程训练实例中，Laminar用约4.1万条训练样本达到51.4%的SWE-bench Verified解决率，对照用约7.64万条。两组分别运行在64张H800和64张H100上，批量设置也不同；这是整套训练配置的比较，不能把节省全部归因于任务搬迁。",
+    "body": "官方11月20日公开了这套工程实现。训练使用Qwen3-Coder-30B-A3B，两组均每累计512条任务轨迹同步一次权重；Laminar的训练批量更小、更新更频繁。相同51.4%成绩对应1450与5085 GPU小时；Laminar继续训练后的52.2%成绩对应1843 GPU小时。",
+    "detailLabel": "训练配方与两个结果点",
+    "links": [
+      {
+        "label": "原文与验证条件",
+        "url": "https://verl-project.github.io/posts/2026-11-20-laminar/"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-11-30/laminar-repack.png",
+        "alt": "Laminar将旧版本任务集中后腾出推理副本",
+        "caption": "官方示意：把分散的旧版本任务集中到较少副本，释放出的副本切换到新权重。图中占用比例是示意，不是性能实验结果。",
+        "credit": "Laminar团队",
+        "sourceUrl": "https://verl-project.github.io/posts/2026-11-20-laminar/",
+        "originalUrl": "https://verl-project.github.io/posts/2026-11-20-laminar/fig2-repack.svg",
+        "placement": "details",
+        "width": 1600,
+        "height": 424
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "把它们集中到更少的同版本副本上"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-30"
+  },
+  {
+    "id": "sagemaker-observe-traffic-drift-20261130",
+    "source": "AWS",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "部署与评测",
+    "tags": [
+      "部署与评测"
+    ],
+    "date": "2026-11-19",
+    "time": "11月19日 · 原始资料日期",
+    "title": "服务没有报错却越来越慢，SageMaker开始提醒团队重新测配置",
+    "summary": "一个模型服务上线时速度正常，后来接入检索，输入变长了，用户等第一段回答的时间也跟着增加；服务仍能成功响应，故障报警却可能一直安静。AWS的新监测功能关注这种运行一段时间后才出现的变化。\n\n它比较服务延迟的周度趋势，也检查GPU长期闲置和可用优化未启用等情况。发现问题后，团队可以在另外的机器上测试配置，对照速度、吞吐和费用，再决定是否应用到生产服务。监测本身不会自动更改线上配置。\n\n该功能默认覆盖使用vLLM容器和GPU实例的合格SageMaker端点，可以退出；监测不读取请求和回答正文。单独跑性能测试仍按正常计算资源计费。对部署团队，关键变化是把配置评测从上线前的一次检查，延续到真实流量已经变化之后。",
+    "body": "官方于11月19日发布，本期补充收录。",
+    "detailLabel": "原始发布时间",
+    "links": [
+      {
+        "label": "原文与验证条件",
+        "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-detects-latency-drift-idle-gpus-and-missed-optimizations-on-your-inference-endpoints/"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "在另外的机器上测试配置",
+        "监测本身不会自动更改线上配置"
+      ],
+      "body": []
+    },
+    "issueDate": "2026-11-30"
+  },
+  {
     "id": "together-lao-thai-retention-20261129",
     "source": "Together AI",
     "avatar": "T",
@@ -6302,6 +6469,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-11-30",
+    "edition": 30,
+    "title": "能运行，还要检查内部有没有配错、挤满或慢慢失稳",
+    "intro": "这一期从具体工程问题出发：图片与提示的位置配错，可能让模型看错图；模型虽然装进内存，长上下文和适配器仍会争抢剩余空间。另有旧版本训练任务怎样迁移，以及一篇追查长上下文数值失稳的新研究。",
+    "coverage": "北京时间：检查上次成功更新11月29日11:07至本期实际更新时间的变化。收录11月29日vLLM合并修复，另补读11月19—27日未收录工程材料；研究首次公开于11月25日。小红书读到1篇正文但缺少测试条件；X搜索为空。Reddit工具超时，公开网页读到原帖和回复。脉脉未操作，播客未取得正文；本期不凑满5条。",
+    "question": "一次优化通过了输出测试之后，还需要检查哪些内部状态或资源余量？",
+    "id": "2026-11-30",
+    "count": 4
+  },
+  {
     "date": "2026-11-29",
     "edition": 29,
     "title": "训练新能力，也要回头看旧能力还在不在",
@@ -6591,19 +6768,80 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-11-29T11:07:45+08:00",
+  "updatedAt": "2026-11-30T08:57:17+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-11-29",
-  "latestId": "2026-11-29"
+  "latestDate": "2026-11-30",
+  "latestId": "2026-11-30"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "harness-adapters-half-weight-merge",
-    "vanguard-check-action-against-screen"
+    "stable-gdn2-symmetric-erasure",
+    "harness-adapters-half-weight-merge"
   ],
   "entries": [
+    {
+      "id": "stable-gdn2-symmetric-erasure",
+      "cat": "ai",
+      "topic": "长上下文训练稳定性",
+      "symbol": "Δ",
+      "method": "Stable Gated DeltaNet-2",
+      "year": "2026 · 11月25日首次公开",
+      "publishedOn": "2026-11-25",
+      "addedOn": "2026-11-30",
+      "classic": false,
+      "time": 6,
+      "title": "训练损失还正常，模型保存历史的数值却已经膨胀",
+      "desc": "沿着一次长上下文训练失败，检查“擦除旧信息”为什么也会放大内部状态。",
+      "lead": "线性注意力模型会把读过的信息压进一个固定大小的矩阵，后面边读边更新，不必一直保存所有历史词元。GDN-2把“擦掉旧信息”和“写入新信息”分别控制，但研究者发现：长文本训练中，这块保存历史的矩阵会出现异常大的数值，甚至让训练中断。\n\n他们重放一次失败：只允许前64个词元写入新信息，后面保留原来的更新控制、停止写入，数值仍继续增长。这把问题指向了旧状态如何传播，而不只是新信息写得太多。\n\n原因在于，程序判断要擦掉多少内容时，和实际修改矩阵时，使用了不同的方向。一次修改可能在保留原有分量的同时引入另一方向的分量；不断重复就有机会越放越大。Stable GDN-2把两个方向对齐，再限制额外写入，避免旧状态自行放大。",
+      "insight": "检查长上下文训练时，把内部状态的大小也记录下来；损失仍是有限值，不等于内部更新稳定。",
+      "steps": [
+        [
+          "对齐擦除方向",
+          "把控制擦除强度的系数开平方，分别放到读取和修改两侧，使两侧使用同一个向量。这样，在论文的归一化与门控范围内，没有新写入时，旧状态的整体大小不会增长。"
+        ],
+        [
+          "补回受限的写入",
+          "同一套控制也会压低新信息写入，因此另加一条写入通路；旧状态衰减越少，这条通路允许写入的幅度越小，避免持续累积过大数值。"
+        ]
+      ],
+      "example": {
+        "label": "原文实测",
+        "title": "同样训练长度，检查更长文本的检索",
+        "text": "约16亿参数的纯线性注意力模型，用64K长度训练、128K长度测试，RULER长文检索平均分从4.82升至11.62。两者使用相同训练数据与协议；绝对分数仍低，稳定并没有解决全部长文本记忆问题。"
+      },
+      "evidence": "原论文第3节重放失败轨迹，第4节给出传播界，第5节报告约16亿参数实验。",
+      "limits": "上述检索结果属于纯线性注意力模型；混合完整注意力的模型在128K并非最优。理论增长界还要求零初始状态、写入向量有界及规定的门控条件。",
+      "transfer": "训练与推理排障时，可把“停止新写入后旧状态怎样变化”作为诊断实验，并将状态大小、输出质量和运行成本分开观察。",
+      "counter": {
+        "q": "不再自行放大，是否就意味着能记住任意长文本？",
+        "a": "不是。数值稳定解决的是状态传播的问题，固定大小矩阵的记忆容量仍有限；论文检索成绩也显示这一点。"
+      },
+      "sources": [
+        [
+          "首次公开日期",
+          "https://arxiv.org/abs/2611.34051"
+        ],
+        [
+          "方法、重放实验与结果表",
+          "https://arxiv.org/html/2611.34051v1"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/2026-11-30/stable-gdn.png",
+          "alt": "原论文对比不对称擦除与对称擦除",
+          "caption": "原论文图1：左侧读取和修改方向不一致，可能放大状态；右侧对齐方向，限制无新写入时的传播。属于机制示意，非性能曲线。",
+          "credit": "Xichong Zhang等",
+          "sourceUrl": "https://arxiv.org/html/2611.34051v1",
+          "originalUrl": "https://arxiv.org/html/2611.34051v1/illustration.png",
+          "placement": "details",
+          "width": 1303,
+          "height": 709
+        }
+      ]
+    },
     {
       "id": "harness-adapters-half-weight-merge",
       "cat": "merge",
