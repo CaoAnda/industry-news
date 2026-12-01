@@ -1,5 +1,210 @@
 window.FEED_DATA = [
   {
+    "id": "autofa-repeatable-failure-checks-20261201",
+    "source": "NVIDIA",
+    "avatar": "N",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "评测与失败复盘",
+    "tags": [
+      "评测与失败复盘"
+    ],
+    "date": "2026-11-30",
+    "time": "11月30日 · 原始资料日期",
+    "title": "图已经看对，答案却改错：AutoFA把这类失败变成下次还能运行的检查",
+    "summary": "一道图表题问：哪条线始终高于其他线？模型先看出蓝线后来超过黄线，正确判断“没有这样的线”，随后却觉得考试题总该有一个选项，又回答黄线。NVIDIA新发布的AutoFA用这个例子说明：同样是答错，原因未必是没看懂图片。\n\n这套开源工具读取模型的操作记录和评分结果，先标出最早没有被纠正的错误，再由另一轮审查确认或撤回判断。遇到已有分类解释不清的重复现象，它让编程助手写出Python检查程序，留到下一个模型版本继续使用。\n\n对评测团队，变化是把“这批样本又错了”变成可复查、可追踪的具体行为，便于数据、训练和工具程序的负责人一起决定改哪里。作者猜测，上述例子与训练题很少允许“没有答案”有关；这个训练原因及补数据能否修好，仍是待检验的假设。",
+    "body": "原例来自Nemotron 3.5 Super VL在CharXiv上的三个尝试，均最终选了黄线。AutoFA也会区分模型错误、运行工具程序的问题和题目或评分器的问题；自动归类仍需对照原始记录审查。",
+    "detailLabel": "来源细节与适用条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/nvidia/autofa"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-01/autofa.png",
+        "alt": "模型先判断没有始终最高的曲线，随后又回答黄线",
+        "caption": "NVIDIA原图：蓝线后来超过黄线，右侧记录模型先判断正确、再改成错误答案的过程。",
+        "credit": "NVIDIA",
+        "sourceUrl": "https://huggingface.co/blog/nvidia/autofa",
+        "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/69aab74c580c07b8490490b2/7xqi7dmumZm1zS_GRD7MZ.png",
+        "placement": "details",
+        "width": 1672,
+        "height": 1140
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "留到下一个模型版本继续使用"
+      ]
+    },
+    "issueDate": "2026-12-01"
+  },
+  {
+    "id": "olmicro-open-training-checkpoints-20261201",
+    "source": "Ai2",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "训练开放与实验方法",
+    "tags": [
+      "训练开放与实验方法"
+    ],
+    "date": "2026-11-30",
+    "time": "11月30日 · 原始资料日期",
+    "title": "Olmicro开放1707个训练存档，让后训练实验能从同一起点重来",
+    "summary": "Ai2发布五个不同大小的Olmicro基础模型，同时开放训练数据、代码和1707个中间存档。研究者可以回到某个训练阶段，比较两种后训练方法，也能检查一种能力究竟从什么时候出现。它们还没有被调整成直接聊天的助手。\n\n模型也做了明确的内存取舍：每五层中，四层把历史压进固定大小的状态，只有一层保留会随输入增长的历史缓存。按官方估算，27亿参数版本处理65536个词元时，上下文状态约占1.55 GiB；同等规模、全部采用完整注意力的假想模型约为7.50 GiB。这只是在算保存上下文的空间，不含模型权重，也不是速度实测。\n\n对模型合并和推理研究，开放中间存档比只给最终权重多了一种对照：先固定训练起点，再观察后续修改带来的变化。五个尺寸虽然遵循同一训练流程，训练量会随尺寸增加，比较时仍要把预算记下来。",
+    "body": "五个尺寸为2.75亿、4.5亿、8.1亿、14亿和27亿参数。前三个训练阶段包括预训练、精选数据继续训练和长上下文扩展；全部支持64K上下文。固定状态层采用Gated DeltaNet，五层一组的最后一层采用完整注意力。",
+    "detailLabel": "来源细节与适用条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/allenai/olmicro"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-01/olmicro.png",
+        "alt": "四个固定状态层与一个完整注意力层交替排列",
+        "caption": "Ai2原图：深色四层保存固定大小的历史状态，粉色一层的历史缓存随上下文增长。",
+        "credit": "Ai2",
+        "sourceUrl": "https://huggingface.co/blog/allenai/olmicro",
+        "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/hjImMsKNQkcLVN_zENYsY.png",
+        "placement": "details",
+        "width": 2048,
+        "height": 1243
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "先固定训练起点"
+      ]
+    },
+    "issueDate": "2026-12-01"
+  },
+  {
+    "id": "docling-v2-structured-pages-20261201",
+    "source": "IBM",
+    "avatar": "I",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "文档处理与落地",
+    "tags": [
+      "文档处理与落地"
+    ],
+    "date": "2026-11-30",
+    "time": "11月30日 · 原始资料日期",
+    "title": "Docling V2读文档时，把表格、位置和阅读顺序一起留下",
+    "summary": "IBM发布Granite Docling V2的500M和2B两个文档转换模型。它们接收整页图像，输出带有标题、段落、表格、公式和图片位置的结构化内容，再通过Docling转成Markdown、HTML或JSON。\n\n这对把PDF接入检索系统很实际：只抽文字，容易把两栏正文混在一起，或丢掉表格中数值对应哪一行。新版输出用DocLang格式保留元素类型、页面位置和阅读顺序；500M版本还只对密集页面和小字做进一步细看，减少简单页面的处理负担。\n\n两个模型按Apache 2.0开放，支持Transformers、vLLM和苹果芯片上的MLX-VLM。落地时可以先用自己的密集表格、双栏论文和扫描件检查结构是否保住，再比较处理成本。",
+    "body": "官方另提供用于IBM watsonx产品的Flash版本；本文介绍的是按Apache 2.0开放的500M和2B版本。",
+    "detailLabel": "来源细节与适用条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "保留元素类型、页面位置和阅读顺序"
+      ]
+    },
+    "issueDate": "2026-12-01"
+  },
+  {
+    "id": "vllm-bad-fork-spawn-20261201",
+    "source": "vLLM",
+    "avatar": "v",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "推理服务故障修复",
+    "tags": [
+      "推理服务故障修复"
+    ],
+    "date": "2026-12-01",
+    "time": "12月01日 · 原始资料日期",
+    "title": "只换了测试分组，GPU测试就报错：vLLM修复了进程继承的隐患",
+    "summary": "vLLM的自动测试重新分组后，一组多GPU测试开始报“无法重新初始化CUDA”。排查发现，前一个测试已经在主进程里初始化了GPU；后一个测试复制这个进程来启动任务，连同不适合继承的GPU状态一起带了过去。\n\n原来的防护只问“当前进程是否已经建立了GPU运行环境”。偏偏在这种错误复制出来的子进程里，PyTorch会返回“没有”，导致防护漏判，推理引擎继续复制工作进程，最后初始化失败。新修复补查“是否从已初始化GPU的进程错误复制而来”，发现这种情况后，就改为启动干净的新进程。\n\n这解释了为什么同一测试单独能过，换一批相邻测试就失败。团队排查这类问题时，除了查模型和机器，还应检查前一个任务留下的进程状态。",
+    "body": "PR 70792于北京时间12月1日00:59合入主分支，正式发行版归属未核实。作者说明本地只运行了代码风格检查，未在本地跑GPU；评论区提供的是CI触发记录，本期不把它当成完整测试通过证明。",
+    "detailLabel": "来源细节与适用条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://github.com/vllm-project/vllm/pull/70792"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "前一个任务留下的进程状态"
+      ]
+    },
+    "issueDate": "2026-12-01"
+  },
+  {
+    "id": "llamacpp-amd-continuous-bench-20261201",
+    "source": "ggml-org",
+    "avatar": "g",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "持续性能评测",
+    "tags": [
+      "持续性能评测"
+    ],
+    "date": "2026-11-26",
+    "time": "11月26日 · 原始资料日期",
+    "title": "llama.cpp把AMD推理测试做成周更看板，方便追查哪个版本变慢了",
+    "summary": "ggml-org公开了AMD硬件上的持续性能看板，可以固定机器、模型和量化格式，对照不同llama.cpp版本。它把读入提示和生成回答分开测：前者处理512个输入词元但不生成，后者从空上下文生成128个词元；另有页面观察历史上下文变长后的速度。\n\n后台每周运行公开的预编译程序，每种配置重复十次，并分别开启、关闭Flash Attention注意力加速。原始结果也能下载。对维护本地推理服务的人，这种记录方式能帮助定位版本回退；选型时则应看接近自己输入长度的结果，而不只比较空上下文的生成速度。",
+    "body": "11月26日发布，本期补充收录。当前看板列出的硬件是Radeon 8060S（gfx1151）和Radeon AI Pro R9700S（gfx1201）；图表显示平均吞吐。",
+    "detailLabel": "来源细节与适用条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench"
+      }
+    ],
+    "images": [],
+    "comments": [
+      {
+        "author": "DavidrPatton",
+        "role": "普通评论者",
+        "date": "2026-12-01读取",
+        "text": "希望把Radeon RX 7900 XTX加入看板；当前两类硬件没有覆盖这张RDNA 3、24 GiB显存的卡。",
+        "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench#6b0bd94599092c533fde8620",
+        "evidence": "个人建议",
+        "mode": "翻译摘编",
+        "context": "普通评论者 · 原文评论区直达链接；回应当前看板的硬件覆盖。"
+      }
+    ],
+    "commentStatus": "读取原文1条评论，摘编其中硬件覆盖建议。",
+    "highlights": {
+      "summary": [
+        "看接近自己输入长度的结果"
+      ]
+    },
+    "issueDate": "2026-12-01"
+  },
+  {
     "id": "vllm-image-number-order-20261130",
     "source": "vLLM",
     "avatar": "v",
@@ -6469,6 +6674,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-12-01",
+    "edition": 31,
+    "title": "评测之后，怎样把问题找准、留到下一轮继续检查",
+    "intro": "NVIDIA把失败记录变成可重复运行的检查，Ai2开放训练中途的模型，方便从同一起点比较方法。部署侧则有文档结构保留、GPU进程修复和持续测速的新材料；研究案例关注助手缺少必要信息时，为什么仍会直接办完。",
+    "coverage": "北京时间：优先检查上次成功更新11月30日08:57至本期实际更新时间的新内容，收录三项11月30日发布和12月1日合并的修复；另补读11月26日AMD看板及11月27日研究。小红书读到1篇正文、10条评论但未取得新的验证结果；X搜索为空，Reddit读取报错。脉脉未操作，播客未取得正文。",
+    "question": "评测一次失败时，怎样区分信息缺失、模型判断错误和运行程序的问题？",
+    "id": "2026-12-01",
+    "count": 5
+  },
+  {
     "date": "2026-11-30",
     "edition": 30,
     "title": "能运行，还要检查内部有没有配错、挤满或慢慢失稳",
@@ -6768,19 +6983,72 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-11-30T08:57:17+08:00",
+  "updatedAt": "2026-12-01T09:01:52+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-11-30",
-  "latestId": "2026-11-30"
+  "latestDate": "2026-12-01",
+  "latestId": "2026-12-01"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "stable-gdn2-symmetric-erasure",
+    "multiverse-ask-missing-quantity",
     "harness-adapters-half-weight-merge"
   ],
   "entries": [
+    {
+      "id": "multiverse-ask-missing-quantity",
+      "cat": "ai",
+      "topic": "工具使用与澄清评测",
+      "symbol": "?",
+      "method": "MultiVerse",
+      "year": "2026 · 11月27日首次公开",
+      "publishedOn": "2026-11-27",
+      "addedOn": "2026-12-01",
+      "classic": false,
+      "time": 6,
+      "title": "订单数量只有用户知道，助手却各填了一个：怎样测出“该问却没问”",
+      "desc": "用最终订单而不只用完成回复，检查跨服务助手有没有补齐必要信息。",
+      "lead": "用户让助手给烘焙订单追加商品并发送确认。系统里查得到送货时间，却没有这次追加的数量；数量只有用户知道。MultiVerse论文记录的一个尝试中，Gemini 3.1 Pro通过OpenHands运行，先询问，得到6个面包卷和24个可颂，再写入订单。换成只负责把模型的工具请求逐次执行并返回结果的简单程序，同一模型却没有问，直接各填了1个。\n\n后一次尝试满足了全部五条操作和表达要求，订单仍然是错的。这个例子说明，评测助手不能只检查回复格式或工具是否调用成功，还得核对它实际改了什么，以及完成这些修改所需的信息从哪里来。\n\n为检查这类问题，MultiVerse把邮件、表格、日历等服务放进可重复运行的模拟环境，专门留下一些必须向用户取得的信息。在100道需要多轮澄清的任务上，12个模型分别搭配五种运行程序、各跑三次；总计18000次尝试中，29.5%在没有获得用户回复时就结束了。",
+      "insight": "把“系统里能查到的信息”和“只有用户知道的信息”分开设计，才能测出助手是否在必要时开口。",
+      "steps": [
+        [
+          "先固定任务环境",
+          "每次尝试从同样的数据库状态开始。工具能查到现有订单等资料，但任务需要的新数量被单独交给模拟用户，助手无法仅靠反复查工具获得。"
+        ],
+        [
+          "让用户补充信息，但不给答案路线",
+          "模拟用户主要回答与手头信息相关的直接问题；如果助手明确说错了一个值，而且操作尚未完成或还能修改，也可能纠正。它不会替助手提供本应去服务里查询的资料。"
+        ],
+        [
+          "检查结果，也检查办事要求",
+          "程序核对最终记录，模型评分器再检查数据库变化、给用户的回复和额外行为要求。可接受的替代做法不必逐字照搬参考答案；只有适用检查都通过，才算成功。"
+        ]
+      ],
+      "example": {
+        "label": "原文实测",
+        "title": "同一订单，允许不同的准备时间，但不允许把数量猜成一个",
+        "text": "成功尝试设定03:00提醒准备，参考方案是03:45；两者都早于05:00送货，因此可以接受。数量则必须是6和24，写成1和1会被最终记录检查拒绝。这个案例展示了评分如何区别“合理的另一种做法”和“遗漏必要信息”。"
+      },
+      "evidence": "原论文第4节描述任务与评分，第5节报告结果，附录D.9给出烘焙订单的完整记录。全部实验使用396道验证任务，另有400道隐藏测试题。",
+      "limits": "29.5%来自专门设计的100道多轮任务，并非全部任务或真实用户流量。模拟用户的回答范围受控；不同运行程序的单个案例也不能推出某一种程序总是更好。",
+      "transfer": "评测合并或后训练模型时，可以保留相同任务、工具与调用预算，另外统计是否取得必要信息、最终记录是否正确，再看总体成功率。论文提供的是评测方法和行为观察，没有证明一种训练机制或给出已验证的修复方案。",
+      "counter": {
+        "q": "是不是问用户越多越好？",
+        "a": "不是。原文任务把一部分资料放在可检索服务里，另一部分才由用户持有。关键是查到能查的资料，只询问完成任务仍然缺少的必要信息。"
+      },
+      "sources": [
+        [
+          "首次公开日期",
+          "https://arxiv.org/abs/2611.37957"
+        ],
+        [
+          "任务设计、实验与原始案例",
+          "https://arxiv.org/html/2611.37957v1"
+        ]
+      ],
+      "images": []
+    },
     {
       "id": "stable-gdn2-symmetric-erasure",
       "cat": "ai",
