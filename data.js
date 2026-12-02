@@ -1,5 +1,177 @@
 window.FEED_DATA = [
   {
+    "id": "cuga-inspect-tool-results-20261202",
+    "source": "IBM Research",
+    "avatar": "I",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "工具调用与失败复盘",
+    "tags": [
+      "工具调用与失败复盘"
+    ],
+    "date": "2026-12-01",
+    "time": "12月1日 · 原始资料日期",
+    "title": "先看上一步返回什么，再调用下一步：IBM复盘助手为何把工具用错",
+    "summary": "IBM在测试CUGA助手时，遇到一个很具体的错误：题目要查哈佛大学所在国家的大学女生比例。第一个工具返回了一条包含国家名称的记录，第二个工具只接受国家名称；助手却把整条记录传了过去，查询失败。\n\n问题出在执行方式：助手提前写好连续调用两个工具的代码，还没有见到第一个工具的实际输出，就假定了它的格式。团队于是让这类有前后依赖的调用逐步执行，看到结果后再决定下一步传什么；能独立完成的操作仍可批量写代码处理。\n\n团队还同时改了工具筛选和最终答案整理。在相同GPT-OSS-120B模型下，完整改进后的系统在VAKRA多步工具任务测试集上得分52.8%，参考程序为27.9%。这份复盘提醒工具开发团队：模型选对工具之后，调用之间怎样传递实际结果，也要单独检查。",
+    "body": "参考程序使用LangGraph ReAct，比较双方使用同一底层模型；表中结果为单次测试。最终改进同时涉及逐步调用、工具候选筛选和答案格式处理，52.8%不是某一项修改的单独收益。",
+    "detailLabel": "具体实验与比较条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "看到结果后再决定下一步传什么"
+      ]
+    },
+    "issueDate": "2026-12-02"
+  },
+  {
+    "id": "tdecision-rare-positive-training-20261202",
+    "source": "T-Tech",
+    "avatar": "T",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "公司训练与业务评测",
+    "tags": [
+      "公司训练与业务评测"
+    ],
+    "date": "2026-12-01",
+    "time": "12月1日 · 原始资料日期",
+    "title": "98%的答案都是“否”，准确率就会骗人：T-Tech怎样训练业务判断模型",
+    "summary": "T-Tech在12月1日开放了T-Decision-1系列，并复盘内部业务模型的训练。它把一类常见工作拆了出来：客户说“我被扣了两次钱”，系统先从“账单、配送、账号”中选负责团队，再由生成模型撰写回复。判断模型直接给出选项和概率，不必先生成一段解释再解析答案。\n\n真正棘手的是少见情况。例如，服务想找出“抱怨等待回复太久”的对话，某条判断指令下98%的训练标签却都是“否”。一直回答“否”也能获得98%准确率，却找不到任何真正需要关注的投诉。\n\n团队先按每条指令分别加重少数“是”样本的错误惩罚，再成对比较同一问题下的两段对话：抱怨等了半小时的那段，“是”的概率应高于“回复很快但被扣费”的那段。在开发阶段的内部测试集上，综合衡量漏检与误报的正例F1分数由41.54提高到50.08。对业务评测，先明确要找出的少数情况，再看整体准确率，才能知道训练究竟改善了什么。",
+    "body": "内部实验中，普通训练、按指令加权、再加成对排序的正例F1依次为41.54、48.34、50.08。内部4B和27B模型使用公司请求与公开数据训练，已经投入生产；此次开放的五个尺寸则使用公开数据训练，两者不是同一批权重。内部评测保留新对话，但指令模板可在训练中出现。\n\n另一个受控实验改变了模型读取整段输入的方式：让前面的对话也能参考后面的具体问题。在数据、顺序、损失和预算相同的9B实验中，准确率从91.78%到94.38%。这只改动完整注意力层，Gated DeltaNet层仍按从左到右处理。",
+    "detailLabel": "具体实验与比较条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/t-tech/t-decision-1"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-02/decision-attention.png",
+        "alt": "对话在前、问题在后时，两种注意力读取范围的区别",
+        "caption": "T-Tech原图：右侧绿色格子表示新允许的信息读取，前面的对话能参考后面的提问。只调整完整注意力层。",
+        "credit": "T-Tech",
+        "sourceUrl": "https://huggingface.co/blog/t-tech/t-decision-1",
+        "originalUrl": "https://huggingface.co/spaces/t-tech/t-decision-1-leaderboard/resolve/main/assets/attention.png",
+        "placement": "details",
+        "width": 1520,
+        "height": 1708
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "一直回答“否”也能获得98%准确率"
+      ]
+    },
+    "issueDate": "2026-12-02"
+  },
+  {
+    "id": "drtulu2-offline-search-training-20261202",
+    "source": "Ai2",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "训练环境与成本",
+    "tags": [
+      "训练环境与成本"
+    ],
+    "date": "2026-12-01",
+    "time": "12月1日 · 原始资料日期",
+    "title": "训练研究助手，不必每次都联网：Ai2先把网页与干扰结果搬到本地",
+    "summary": "研究助手的一次训练尝试可能搜索上百次，反复请求外部搜索接口既花钱，也容易被限速。Ai2新发布DR Tulu 2和DR-Anything，把训练要搜索的网页提前收集起来，在本地提供搜索和页面阅读工具，让模型继续练习查资料、整理证据。\n\n它没有只把正确答案所在的页面留下。例如，构造水豚生理研究任务时，系统先收集事实、生成问题和评分要求，再补入模型可能搜到的其他网页。训练环境里因此也有不相关材料，助手仍要判断哪些证据有用。\n\n团队用相同训练问题分别进行200次更新，再把两种模型放回真实网络，在三个研究评测上比较：本地环境训练的平均成绩38.2，直接联网训练为35.4。对应搜索接口费用为17.52美元和4548美元，前者包括建环境时的搜索费，不是全部训练成本。对训练团队，这提供了一个可复用、能控制难度的环境，也把搜索限速从反复训练的关键路径中移开。",
+    "body": "比较覆盖BrowseComp、FinSearchComp和FrontierScience-Research；评分口径沿用各基准，图示为三项平均。网页先行收集后，训练使用本地BM25检索。发布的4B模型从Qwen3.5-4B直接做强化学习，依次训练通用网页、科学、金融任务；没有先通过监督微调模仿教师的完整解题轨迹。权重、数据、环境和训练代码一并开放。",
+    "detailLabel": "具体实验与比较条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/allenai/dr-tulu2"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-02/tulu-simulation.png",
+        "alt": "相同问题训练200次更新后，在真实网页上的成绩与搜索费用比较",
+        "caption": "Ai2原图：上方为三个研究基准的平均成绩；下方仅统计搜索接口费用及每次训练尝试等待搜索的平均时间。",
+        "credit": "Ai2",
+        "sourceUrl": "https://huggingface.co/blog/allenai/dr-tulu2",
+        "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/638e39b249de7ae552d977b5/mZ-jRFDzGV_LxXyYGFwnX.png",
+        "placement": "details",
+        "width": 1200,
+        "height": 540
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "也有不相关材料"
+      ]
+    },
+    "issueDate": "2026-12-02"
+  },
+  {
+    "id": "copilot-independent-reviewers-20261202",
+    "source": "GitHub",
+    "avatar": "G",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方披露",
+    "kind": "official",
+    "topic": "团队审查与成本",
+    "tags": [
+      "团队审查与成本"
+    ],
+    "date": "2026-11-30",
+    "time": "11月30日 · 原始资料日期",
+    "title": "多请几个AI审代码之后，还要核对它们的意见",
+    "summary": "GitHub披露了Copilot代码审查的改造：先让多个助手独立检查同一份改动，再把发现合成一份审查意见。在ReviewBench上，每次审查预算同为3美元时，混用两种模型找到的严重问题比例约为66%，重复使用同一种模型约为61%。\n\n更多意见也会带来重复和误报。系统可以去重后按票数筛选，也可以再让一个助手核对分歧、检查相关代码。前者便宜、快；后者能进一步查证，但增加等待和费用。团队据此设置不同审查档位，让开发中的快速检查和合并前的仔细复查有不同选择。\n\n对实际工作，值得借鉴的是把“找问题”和“确认问题”分开计费与评测：多调用几次模型之后，还要计算误报让开发者多读了多少内容。",
+    "body": "11月30日原文，本期补充收录。离线比较使用GPT-6.1 Sol与Claude Opus 5.5，两者均为高推理设置。曲线表示每个预算下测得的最佳组合，允许混用的方案也包括单模型选项。这里组合的是独立审查结果，不是模型权重。原文报告Lite和Balanced中位用时约四分钟，Max约十二分钟。",
+    "detailLabel": "具体实验与比较条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-02/github-budget.png",
+        "alt": "相同审查预算下，单模型重复审查与允许混合模型的严重问题检出率",
+        "caption": "GitHub原图：横轴为每次代码审查的平均费用预算，纵轴为严重问题检出率；实线取允许混合模型时的最佳方案。",
+        "credit": "GitHub",
+        "sourceUrl": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/",
+        "originalUrl": "https://github.blog/wp-content/uploads/2026/11/mixing-benefit-critical-budget.png",
+        "placement": "details",
+        "width": 4902,
+        "height": 2676
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "把“找问题”和“确认问题”分开计费与评测"
+      ]
+    },
+    "issueDate": "2026-12-02"
+  },
+  {
     "id": "autofa-repeatable-failure-checks-20261201",
     "source": "NVIDIA",
     "avatar": "N",
@@ -6674,6 +6846,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-12-02",
+    "edition": 32,
+    "title": "把训练、工具调用和审查中的问题拆开看",
+    "intro": "IBM从一次参数传错追查工具调用流程，T-Tech把少数投诉从漂亮的整体准确率里找出来。Ai2尝试让研究助手离线练习搜索，GitHub则把独立审查和意见核对分开；本期研究案例关注合并搭档是否应该每层相同。",
+    "coverage": "北京时间：优先检查12月1日09:01上次成功更新后至本期实际更新时间的新内容，收录三项12月1日发布，并补读11月30日GitHub工程复盘及11月24日合并研究。小红书读到1篇讲座整理，评论返回空；X两次搜索为空，Reddit返回解析错误。脉脉、播客与国内公司一线材料本期覆盖不足。",
+    "question": "把总成功率拆开后，哪些错误该改训练数据，哪些该改工具执行或结果核对？",
+    "id": "2026-12-02",
+    "count": 4
+  },
+  {
     "date": "2026-12-01",
     "edition": 31,
     "title": "评测之后，怎样把问题找准、留到下一轮继续检查",
@@ -6983,19 +7165,84 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-12-01T09:01:52+08:00",
+  "updatedAt": "2026-12-02T10:01:03+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-12-01",
-  "latestId": "2026-12-01"
+  "latestDate": "2026-12-02",
+  "latestId": "2026-12-02"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "multiverse-ask-missing-quantity",
-    "harness-adapters-half-weight-merge"
+    "brr-change-merge-partners",
+    "multiverse-ask-missing-quantity"
   ],
   "entries": [
+    {
+      "id": "brr-change-merge-partners",
+      "cat": "merge",
+      "topic": "分组合并与部署取舍",
+      "symbol": "↔",
+      "method": "Balanced Random Regrouping（BRR）",
+      "year": "2026 · 11月24日首次公开",
+      "publishedOn": "2026-11-24",
+      "addedOn": "2026-12-02",
+      "classic": false,
+      "time": 6,
+      "title": "合并100个专家时，每层换一批搭档，比固定分组更好吗？",
+      "desc": "固定权重存储预算，比较逐层重新分组，并计入按任务选择模块的运行开销。",
+      "lead": "有100个从同一基础模型微调出的任务专家，保存全部权重太占空间，全部合成一个又容易丢失能力。BRR研究一种折中方案：每层把专家分成10组，每组先合成一个模块；运行某个任务时，逐层选择包含该任务专家的那一组。保存的权重总量约等于10个模型。\n\n它改变的是搭档是否固定。以论文的四任务示意图为例，任务1在第一层与任务2同组，第二层改与任务3同组，第三层再换任务4；分组在部署前确定，运行时按表选择。论文发现，与各层沿用同一分组相比，逐层重新随机分组能减少一部分合并损失。\n\n在100个CLIP ViT-B/32图像分类任务、每层10组、组内使用TSV-M合并的实验中，固定分组的平均准确率为73.79%，逐层换组为77.53%。两种方法都先用验证集选择权重改动的缩放幅度，再测试；数字是五次随机分组实验的均值。它适合已知任务身份、愿意保存多份共享模块的场景。",
+      "insight": "在权重数量相同的条件下，合并搭档是否跨层重复，本身就是一个可检验的选择。",
+      "steps": [
+        [
+          "先规定存储预算",
+          "每层把100个专家随机打乱，均匀切成10组，再用既有合并方法处理组内权重。逐层独立抽取分组，不代表强制禁止某一对专家再次同组。"
+        ],
+        [
+          "为每个任务保存选择表",
+          "任务1在每层都选包含专家1的组，但各层的组号可以不同。每个输入每层只经过一个模块；按任务重新排列一批输入，仍会增加实际运行时间。"
+        ],
+        [
+          "区分观察与解释",
+          "作者用一阶近似分析最终特征的偏移：固定搭档可能让不同层造成的偏移同向累积；独立分组去掉其中一项相关贡献。误差下降需要该贡献总体为正，论文实验支持这一条件，不是所有模型都成立的无条件保证。"
+        ]
+      ],
+      "example": {
+        "label": "原文实测",
+        "title": "多存模块之后，还要计算选择模块的开销",
+        "text": "同一ViT-B/32、100任务、每层10组、单张RTX 6000 Ada，混合任务批量为64时：固定分组38.0毫秒，逐层换组38.7毫秒，逐个权重矩阵换组44.2毫秒。更细分组会增加输入重排次数；这组测速固定合并强度为1，与正文验证集选强度的准确率实验分开报告。"
+      },
+      "evidence": "原论文表1给出准确率，3.1—3.2节说明构造与验证集选强度，附录F给出存储和测速。",
+      "limits": "实验主要是图像分类和视觉语言任务，任务身份预先已知。它不是压成一个通用模型；若输入来自未知任务，还需要另行确定如何选择模块。",
+      "transfer": "合并研究可先固定总权重预算、组内方法与验证预算，再比较固定分组和逐层重组。迁移到语言推理模型时，还要重新验证准确率与混合任务批处理开销。",
+      "counter": {
+        "q": "随机分组是不是意味着完全不用数据？",
+        "a": "随机分组这一步不需要样本；正文报告的合并强度仍用带标签验证集选择。两件事应分开。"
+      },
+      "sources": [
+        [
+          "首次公开日期",
+          "https://arxiv.org/abs/2611.33308"
+        ],
+        [
+          "原论文：方法、表1与附录F",
+          "https://arxiv.org/html/2611.33308v1"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/2026-12-02/brr-method.png",
+          "alt": "固定分组与逐层重新分组的方法示意",
+          "caption": "论文图1：红线追踪任务1每层选中的合并模块。图中73.2%与75.3%使用固定合并强度1，与正文验证集选强度的结果属于不同条件。右侧箭头为分析示意。",
+          "credit": "Kaiyang Li、Shaobo Han、Shihao Ji（CC BY 4.0）",
+          "sourceUrl": "https://arxiv.org/html/2611.33308v1",
+          "originalUrl": "https://arxiv.org/html/2611.33308v1/method.svg",
+          "placement": "details",
+          "width": 1800,
+          "height": 529
+        }
+      ]
+    },
     {
       "id": "multiverse-ask-missing-quantity",
       "cat": "ai",
