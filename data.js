@@ -1,5 +1,180 @@
 window.FEED_DATA = [
   {
+    "id": "arize-traces-filter-small-model-20261204",
+    "source": "Arize AI",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "真实数据与后训练",
+    "tags": [
+      "真实数据与后训练"
+    ],
+    "date": "2026-12-02",
+    "time": "12月2日 · 原始资料日期（本期补读）",
+    "title": "把一个月的使用记录，变成小模型的一项专门技能",
+    "summary": "用户在Arize的Alyx助手里说“找出延迟超过两秒、提到退款的记录”，模型需要把这句话改成数据库能执行的筛选条件。团队在12月2日的工程记录中介绍，他们从一个月的真实使用记录里取出约1800条样本，让9B小模型专门练这件事。\n\n训练输入包含用户要求和这个项目实际有哪些数据字段；目标只保留最终的工具调用，不要求小模型重演大模型中间反复检查、修改的过程。团队还按整段会话划出测试集，避免同一次对话的相似内容同时出现在训练和测试中。\n\n在同一批598次请求、同一个线上评分器下，训练后的Qwen3.5-9B筛选正确率为83.9%，单次回答的Sonnet 5为85.7%；每次请求费用分别为0.002和0.030美元。这是用少量准确率换更低调用成本的具体取舍。它依赖一项边界清楚的工作，以及能从真实记录中整理出来的目标；服务端仍会检查筛选条件是否合法。",
+    "body": "9B模型使用rank-16 LoRA、一个训练轮次；15%的会话留作测试。相同表格中，中位延迟为9B模型0.9秒、Sonnet 5为1.7秒。另做GRPO强化学习后，自动评分从83.9%变为83.4%；但100条人工标注子集上，从76%变为79%。两个口径不同，不能只用其中一个说强化学习一定有效或无效。\n\n原来的生产流程是大模型多次调用工具、检查再修改，正确率63.9%；它与这里的单次回答流程不同。本文主比较选用同样单次回答的两行。图中35B模型是后来的另一次训练与托管服务测试，费用也随部署方式改变。",
+    "detailLabel": "训练、人工抽查与不同服务的费用",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://arize.com/blog/post-training-on-your-own-traces/"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-04/arize.png",
+        "alt": "五种模型与工作流程的正确率和请求费用",
+        "caption": "Arize原图：同一598次请求上的自动评分与每次请求费用。生产工具循环、单次回答与不同托管方式分列，不能把全部差距都归给模型大小。",
+        "credit": "Arize AI / Fuad Ali",
+        "sourceUrl": "https://arize.com/blog/post-training-on-your-own-traces/",
+        "originalUrl": "https://arize.com/wp-content/uploads/2026/12/post-training-holdout-results-v2.png",
+        "placement": "details",
+        "width": 2400,
+        "height": 1100
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "目标只保留最终的工具调用",
+        "用少量准确率换更低调用成本"
+      ]
+    },
+    "issueDate": "2026-12-04"
+  },
+  {
+    "id": "voicecodebench-entity-leaderboard-20261204",
+    "source": "Hugging Face",
+    "avatar": "H",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方发布与评测",
+    "kind": "official",
+    "topic": "语音评测与实际任务",
+    "tags": [
+      "语音评测与实际任务"
+    ],
+    "date": "2026-12-02",
+    "time": "12月2日 · 原始资料日期（本期补读）",
+    "title": "整句听得差不多，关键编号却可能差很多",
+    "summary": "语音转文字通常用“词错率”衡量：所有词放在一起，有多少被认错。但一句话里的普通用词和电话号码、命令参数，出错的后果并不一样。12月2日，Hugging Face把Voice Code Bench加入公开语音识别榜单，让开发者也能比较关键值是否被保留下来。\n\n同一组英语录音中，Whisper large-v3和Parakeet TDT 0.6B v3的词错率都接近10%，关键值匹配率却分别为87.31%和78.81%。如果语音结果接下来要用来填订单、输入编号或运行命令，仅按整句的平均错误挑模型，就可能选错方向。\n\n这里的匹配不是逐字相同：比如命令参数“--dry-run”即使被明确地逐字母说出来，只要能从转写恢复准确的参数，也可以得分。评分使用固定版本的Qwen3.8-27B来判断可恢复性，数据和评分代码公开，便于按自己业务中的关键字段复查。",
+    "body": "Voice Code Bench包含300段人工英语录音，来自85位说话者，共1482个关键值，覆盖26种类型、8类应用。它本身早于此次榜单更新，本期新增的是公开榜单接入及对应比较，不将数据集重新发布写成新研究。该结果属于英语短语音，不能直接替代中文业务测试。",
+    "detailLabel": "录音范围与评分方式",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/voice-code-bench"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-04/voice.png",
+        "alt": "语音识别榜单新增VoiceCodeBench关键值匹配列",
+        "caption": "Hugging Face原文的榜单截图：新增VoiceCodeBench Entity Match列。此截图展示榜单入口，并非正文Whisper与Parakeet两行的对照图。",
+        "credit": "Hugging Face / Voice Code Bench",
+        "sourceUrl": "https://huggingface.co/blog/voice-code-bench",
+        "originalUrl": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/open_asr_leaderboard/voicecodebench.png",
+        "placement": "details",
+        "width": 1004,
+        "height": 776
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "关键值是否被保留下来"
+      ]
+    },
+    "issueDate": "2026-12-04"
+  },
+  {
+    "id": "gemini4-live-first-audio-tool-work-20261204",
+    "source": "Google",
+    "avatar": "G",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方发布与评测",
+    "kind": "official",
+    "topic": "语音助手与等待时间",
+    "tags": [
+      "语音助手与等待时间"
+    ],
+    "date": "2026-12-02",
+    "time": "12月2日 · 原始资料日期（本期补读）",
+    "title": "先开口回应，再把事情做完：Gemini 4 Live拆开两种等待",
+    "summary": "让语音助手查一笔订单，用户会经历两种等待：先等它开口，再等后台查完。Google在12月2日发布Gemini 4 Live时，重点改进了前一种等待：官方报告开始语音回应的延迟降到0.39秒，上一代超过一秒。\n\n遇到需要多步调用工具的请求，模型可以先回应用户，再让后台工作继续进行；用户也能在过程中补充要求。开发者可以调节思考强度，简单对话尽快回答，复杂任务多花时间处理。这里的0.39秒是开始回应的时间，不是完成整件事的时间。\n\n对语音产品，值得分开记录“多久听到第一句”和“多久拿到正确结果”。前者改善交谈体验，后者才决定助手有没有真的办成事。Google正向AI Studio的Live API等入口推出这些能力。",
+    "body": "官方另报高思考设置下Tau Voice v2成绩79.6%，上一代Gemini 3.8 Live为65.1%。发布文同时讨论延迟与任务效果，本文没有把首段语音的0.39秒视为所有高思考任务的完整耗时。\n\n同日发布的Gemini 4 Live Translate侧重实时翻译，本条只讨论语音助手响应与后台工具执行，避免把两种产品的指标混在一起。",
+    "detailLabel": "任务评测与产品范围",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "开始语音回应的延迟降到0.39秒",
+        "分开记录“多久听到第一句”和“多久拿到正确结果”"
+      ]
+    },
+    "issueDate": "2026-12-04"
+  },
+  {
+    "id": "frontiercs2-hidden-clips-failure-20261204",
+    "source": "BAIR / FrontierCS",
+    "avatar": "B",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方发布与评测",
+    "kind": "official",
+    "topic": "研发评测与失败复盘",
+    "tags": [
+      "研发评测与失败复盘"
+    ],
+    "date": "2026-12-02",
+    "time": "12月2日 · 原始资料日期（本期补读）",
+    "title": "速度全过、平均画质更好，为什么这次代码优化仍然失败？",
+    "summary": "FrontierCS 2让编程助手尝试补回论文代码中被删掉的核心贡献，再和作者实现比较。12月2日，团队发布覆盖20个模型的新报告。论文在10月已公开；本期关注的是报告里的失败细节，而非把它重新算作新论文。\n\n其中一项任务要改进视频生成中的稀疏注意力，也就是只计算部分位置之间的联系来节省计算，同时把画质留在规定范围内。GPT-6 Astra写出的版本在每个测试视频上都更快，平均画质也更接近完整注意力；但12段隐藏视频里，有两段的质量指标越过了允许范围，最终只通过48项检查中的43项，任务仍判失败。\n\n这类验收不让平均分掩盖个别输入的退步。每个任务给助手五小时，允许它用开发测试反馈修改代码，最后由助手自己选一个版本提交，再用隐藏输入检查。做推理加速或算子优化时，同样需要确认：平均延迟下降以后，哪些输入的质量变差了，最后交付的版本是否真是经过验证的那个。",
+    "body": "本例SVG-EAR对12段视频各检查运行时间、PSNR、SSIM与LPIPS，共48项。后面三项从不同角度衡量生成结果与完整注意力参考的接近程度；所有适用阈值都通过，才算完成任务。图中深色格是未通过项，集中在两段Wan 2.1视频的质量检查。\n\n整体基准包含48项任务、13个计算机科学领域。团队明确提醒，简单通过/失败也会丢失改进幅度，因此分析时仍应读具体任务的检查结果与运行记录。",
+    "detailLabel": "12段视频怎样逐项验收",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-04/frontier.png",
+        "alt": "视频优化任务48项检查的通过情况",
+        "caption": "FrontierCS 2原图：GPT-6 Astra在SVG-EAR上的逐项检查。速度全部通过；两段视频留下5个画质检查失败项，因此总计43/48通过。",
+        "credit": "BAIR / FrontierCS团队",
+        "sourceUrl": "https://bair.berkeley.edu/blog/2026/12/02/fcs2/",
+        "originalUrl": "https://bair.berkeley.edu/static/blog/fcs2/svgear-checks-astra.png",
+        "placement": "details",
+        "width": 1520,
+        "height": 368
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "只通过48项检查中的43项",
+        "最后由助手自己选一个版本提交"
+      ]
+    },
+    "issueDate": "2026-12-04"
+  },
+  {
     "id": "prosus-generated-home-component-20261203",
     "source": "Prosus AI",
     "avatar": "P",
@@ -7056,6 +7231,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-12-04",
+    "edition": 34,
+    "title": "把平均表现接到实际验收",
+    "intro": "今天看几项工作怎样落到可检查的结果：用真实调用记录训练小模型，单独核对语音里的关键值，把开始回应与完成任务的等待分开，以及追查平均分之外的失败输入。研究案例则看视觉小模型怎样分别练文字、表格等能力，再把参数改动合回一个版本。",
+    "coverage": "北京时间：优先检查12月3日08:31上次内容更新后至本期实际更新时间的材料。新增12月3日VisionPsy2技术案例，补读4项12月2日工程发布；没有为凑数量重复旧条目。小红书读到1篇正文及4条评论，X搜索为空，Reddit读取报错；脉脉、国内公司一线实践、招聘与访谈播客覆盖不足。",
+    "question": "一个模型的平均分提高后，应该怎样发现它在少量重要输入上丢掉的能力？",
+    "id": "2026-12-04",
+    "count": 4
+  },
+  {
     "date": "2026-12-03",
     "edition": 33,
     "title": "把模型的判断接回真实业务",
@@ -7385,19 +7570,84 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-12-03T08:31:04+08:00",
+  "updatedAt": "2026-12-04T07:09:48+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-12-03",
-  "latestId": "2026-12-03"
+  "latestDate": "2026-12-04",
+  "latestId": "2026-12-04"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "freehand-control-wait-memory",
-    "brr-change-merge-partners"
+    "visionpsy2-parallel-specialist-merging",
+    "freehand-control-wait-memory"
   ],
   "entries": [
+    {
+      "id": "visionpsy2-parallel-specialist-merging",
+      "cat": "merge",
+      "topic": "专项后训练与模型合并",
+      "symbol": "⊕",
+      "method": "VisionPsy2 · 并行专项训练与任务向量合并",
+      "year": "2026 · 12月3日技术说明",
+      "publishedOn": "2026-12-03",
+      "addedOn": "2026-12-04",
+      "classic": false,
+      "time": 7,
+      "title": "读表格、认文字分别训练，怎样合回一个小模型？",
+      "desc": "VisionPsy2用多个专项训练分支改进视觉小模型，再把参数改动合回同一个部署版本。",
+      "lead": "一个能读图的小模型，可能既要抄对文字，也要恢复表格结构、找准图片里的位置。这些能力的检查方法不同：文字可以数错字，表格要检查结构，定位则要看框选区域是否准确。把所有要求混在一轮训练里，不容易看清哪一项正在改善、哪一项被拖累。\n\nTether AI Research在12月3日公开的VisionPsy2技术说明中，把850M模型的后训练拆成多个短的专项分支。同一轮里，各分支从同一个检查点出发，分别按适合各自任务的奖励训练；随后提取每个分支相对起点改动了哪些参数，把这些改动合回基础检查点，再继续下一轮。\n\n团队共做约40次短的专项强化学习训练，配合多轮合并，内部开发集平均分从64.60升到68.85。这是专项训练与合并整个阶段的结果；技术说明没有给出相同训练预算下、不合并或顺序训练的对应成绩。它展示了一条实际训练路线，也留下了一个对合并研究很直接的问题：哪些收益来自分工训练，哪些需要合并才保得住？",
+      "insight": "让不同能力从同一起点分别改进，再检查合回一个模型后，各项能力究竟保留了多少。",
+      "steps": [
+        [
+          "先建立共同起点",
+          "850M模型基于Qwen3.5-0.8B。先用252万条样本及更大的同系列教师模型训练通用版本，再训练8个专项监督学习分支；分支数据保留30%通用样本，加入70%专项样本。把这些分支的权重均匀平均，得到后续强化学习的共同起点。"
+        ],
+        [
+          "不同任务使用不同检查",
+          "随后用GRPO强化学习：同一道题生成多个回答，按相对奖励调整模型。文字识别按编辑距离检查，表格按结构相似度检查，框选位置按区域重合程度检查；开放式描述等任务另用模型评分。题目筛选聚焦在多次尝试中既有成功也有失败的样本，让训练集中处理模型已经有一些能力但还不稳定的部分。"
+        ],
+        [
+          "合并的是参数改动",
+          "每个专项训练结果减去这一轮的起始权重，就得到任务向量，即这次训练对参数的改动。将选定改动合回起点后，推理时仍然只运行一个模型，不需要让多个专家各答一遍。公开说明没有给出850M强化学习阶段完整的合并系数，不能据此认定每项改动都按原幅度相加。"
+        ],
+        [
+          "再处理回答行为",
+          "能力训练后，团队继续用模型自身回答构造偏好数据，并做行为对齐训练。文中的最终发布成绩属于后续步骤也完成的模型，不应与64.60到68.85这段中间实验混成同一组对照。"
+        ]
+      ],
+      "example": {
+        "label": "教学算例",
+        "title": "用一个参数看清“分支减起点，再合回去”",
+        "text": "假设某个参数起点是1.00，认文字分支训练后变成1.10，表格分支变成0.96，对应改动是+0.10和−0.04。如果教学上假定两项改动都取一半，合并结果就是1.00＋0.5×0.10＋0.5×(−0.04)＝1.03。真实模型要对大量参数这样处理；这些数字和系数仅解释操作，不是VisionPsy2公开的训练配置。"
+      },
+      "evidence": "官方技术说明给出了850M监督学习、约40次专项强化学习、多轮任务向量合并和后续对齐的流程，并报告内部开发集64.60到68.85。本文以这组阶段结果说明工程流程，不把最终模型的全部优势归给合并。",
+      "limits": "作者在490M路线中测量不同专项参数改动的方向有多接近：余弦相似度约0.05—0.10，接近零意味着方向接近垂直。作者用这一现象解释合并兼容性；这是观察与作者解释，不是已证明的普遍机制。490M还采用偏英语和拉丁文字的词表压缩，中文使用需另外核对；本篇主线采用850M流程。",
+      "transfer": "可把同一基础模型的文字、表格和定位专项训练做成一组受控实验：固定总样本和训练预算，对比混合训练、顺序训练与分支合并，同时保留每项能力的分数及单一部署的耗时。这样才能判断多分支的收益是否足以抵消额外训练和选模型的成本。",
+      "counter": {
+        "q": "是不是把不同专长的参数加起来，就一定能同时保住所有能力？",
+        "a": "不是。参数改动方向接近垂直，也不保证最终行为互不干扰。还需要逐项检查合并后的模型，并保留各专用分支作为对照。"
+      },
+      "sources": [
+        [
+          "官方训练流程、阶段结果与部署测试",
+          "https://huggingface.co/blog/qvac/visionpsy2-blog"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/2026-12-04/visionpsy.png",
+          "alt": "多个小型视觉模型的手机延迟与综合分数",
+          "caption": "VisionPsy2原图：Galaxy S26+上，512×512图片输入、首词元加128个输出词元的耗时，与26项评测综合分数。它比较最终模型的部署取舍，不是隔离合并作用的实验。",
+          "credit": "Tether AI Research",
+          "sourceUrl": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+          "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/6a512bc901d52eda49267fb8/TUEtHoK5MZ1S83gi4ldbe.png",
+          "placement": "details",
+          "width": 2000,
+          "height": 1635
+        }
+      ]
+    },
     {
       "id": "freehand-control-wait-memory",
       "cat": "ai",
