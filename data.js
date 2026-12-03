@@ -1,5 +1,215 @@
 window.FEED_DATA = [
   {
+    "id": "prosus-generated-home-component-20261203",
+    "source": "Prosus AI",
+    "avatar": "P",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "推荐系统与线上实验",
+    "tags": [
+      "推荐系统与线上实验"
+    ],
+    "date": "2026-12-02",
+    "time": "12月02日 · 原始资料日期",
+    "title": "先生成推荐，再核对库存：Prosus把首页文案和商家列表交给同一个模型",
+    "summary": "外卖首页上，标题和推荐的商家常由不同系统产生。Prosus AI在12月2日的工程记录中介绍，现在让一个模型根据用户过去的订单和用餐时段，同时写标题、副标题并选择商家编码。例如午餐时，它生成“沙拉与蛋白质午餐”，再配上相应的店铺列表。\n\n页面内容提前离线生成；用户真正打开App时，系统才把模型输出的商家编码对照当地最新库存，确保推荐仍然可供应。训练数据也来自实际使用：团队早期用两个模型配合生成推荐，把用户确实下单的列表逐步整理成样本，再训练一个模型完成两部分工作。\n\n首次线上A/B实验只替换首页一个组件，首页订单量提升6.34%。新组件也分走了其他组件的一部分订单，因此团队下一步才会测试多个组件共同生成。这个过程把一个抽象的“生成式推荐”问题落到了两件具体工作上：训练样本来自哪里，生成结果怎样与实时库存接上。",
+    "body": "最终使用2B模型加rank-64 LoRA适配器，由27B电商模型蒸馏并继续训练得到；线上对照是原有0.8B推荐模型。模型大小、训练基础、推荐策略和标题生成同时变化，6.34%是整套方案的线上结果。原文另报新列表自身订单增长137.31%，本期正文采用更接近整体业务影响的首页指标。",
+    "detailLabel": "线上对照模型与订单指标",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/ProsusAI/made-to-order-generating-personalised-home-pages"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-03/prosus-component.png",
+        "alt": "订单历史与用餐时段怎样变成首页推荐组件",
+        "caption": "Prosus原图：根据用户订单和午餐场景，联合生成标题与商家编码；图中店铺是流程示例。",
+        "credit": "Prosus AI",
+        "sourceUrl": "https://huggingface.co/blog/ProsusAI/made-to-order-generating-personalised-home-pages",
+        "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/6b0ff7c99205e7fcc3475ab2/qPbk1Qbi3D_mbc93HSrag.png",
+        "placement": "details",
+        "width": 2643,
+        "height": 1329
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "把模型输出的商家编码对照当地最新库存"
+      ]
+    },
+    "issueDate": "2026-12-03"
+  },
+  {
+    "id": "molmo-live-web-rl-20261203",
+    "source": "Ai2",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "训练系统实践",
+    "tags": [
+      "训练系统实践"
+    ],
+    "date": "2026-12-02",
+    "time": "12月02日 · 原始资料日期",
+    "title": "网页任务有快有慢，MolmoWeb 2先用做完的任务更新模型",
+    "summary": "让浏览器助手练习订餐、比较商品，训练常被最慢的网页拖住：一些任务已经完成，另一些还在加载页面或跨站查资料。Ai2新发布的MolmoWeb 2采用异步训练，让已完成的尝试先参与学习，其他浏览器会话继续运行。团队报告，每次训练更新的速度约为同步方式的三倍。\n\n训练前，模型先学习基础操作，再看更难的任务、跨网站流程和拒绝不当请求的示例；之后才在真实网站上尝试任务，由评分模型判断是否完成。评分也合并处理：一次调用查看完整浏览过程，不再为每张截图各调用一次。\n\n在Online-Mind2Web真实网站评测中，27B模型的任务成功率从监督训练后的64.8%升至强化学习后的75.3%。权重、训练数据和代码一起公开。对做训练系统的人，值得关注的是慢任务怎样与模型更新并行，以及如何减少反馈环节的调用开销。",
+    "body": "三种模型基于Qwen3.5。约3.4万条新增训练轨迹涵盖先前未解决任务、更多网站、跨站操作与拒绝示例。Online-Mind2Web所报结果使用GPT-6 Luna评分；真实网站会变化，跨时间复测需同时保留任务和评分配置。三倍指每次训练更新速度，不是网页助手的用户响应速度。",
+    "detailLabel": "训练数据与评分设置",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/allenai/molmoweb2"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-03/molmo-training.png",
+        "alt": "MolmoWebMix 2新增训练样本的四类组成",
+        "caption": "Ai2原图：33.7K条示例中，42%来自先前未解决任务，另包括更多网站、拒绝和跨站流程。",
+        "credit": "Ai2",
+        "sourceUrl": "https://huggingface.co/blog/allenai/molmoweb2",
+        "originalUrl": "https://www.datocms-assets.com/64837/1796195825-image2.png",
+        "placement": "details",
+        "width": 2048,
+        "height": 1095
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "让已完成的尝试先参与学习"
+      ]
+    },
+    "issueDate": "2026-12-03"
+  },
+  {
+    "id": "eva-language-identifiers-20261203",
+    "source": "ServiceNow AI",
+    "avatar": "S",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "业务评测与失败案例",
+    "tags": [
+      "业务评测与失败案例"
+    ],
+    "date": "2026-12-02",
+    "time": "12月02日 · 原始资料日期",
+    "title": "客户明明说了字母Q，语音助手仍把数字9写进系统",
+    "summary": "ServiceNow扩展EVA-Bench到九种语言后，发现了英文测试看不到的错误。在一段日语IT支持对话中，客户逐字纠正诊断编号，并明确说其中一位是字母Q；助手调用工具时仍填入数字9。两者在日语中都可读作kyū，作者把同音列为可能原因。\n\n新评测把同一批213个企业场景本地化，同时修改模拟来电者、工具数据库和正确结果，避免只翻译问题却留下英文后台数据。六套受测语音系统在其他八种语言上的综合准确性通过率，平均比英文低约17个百分点。这里检查的不只是说话流畅，还包括任务完成、信息忠实和语音准确。\n\n对上线多语言客服的团队，具体启发是把订单号、产品名和电话号码一路追到工具参数：听起来像正确回答，也可能已经改错了后台记录。本轮使用合成语音来电，尚未覆盖中文。",
+    "body": "英语每个场景运行三次，其他语言各一次；统计按航空客服、医疗人事和IT服务三个领域等权汇总。语言扩展还请母语语言人员编写评分指引，区分合理的外来词、礼貌表达与真正的语言错误。",
+    "detailLabel": "九语言测试的运行条件",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/2026-12-03/eva-japanese.png",
+        "alt": "日语诊断编号中的Q被错误写成9",
+        "caption": "ServiceNow原始测试片段：客户说明是字母Q，工具参数却写入9。底部同音解释是作者提出的可能原因。",
+        "credit": "ServiceNow AI",
+        "sourceUrl": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+        "originalUrl": "https://cdn-uploads.huggingface.co/production/uploads/64e7ac350c47bf287ca307ef/NgNwFI9wZm0I5mlQqoVsb.png",
+        "placement": "details",
+        "width": 2280,
+        "height": 1740
+      }
+    ],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "把订单号、产品名和电话号码一路追到工具参数"
+      ]
+    },
+    "issueDate": "2026-12-03"
+  },
+  {
+    "id": "ergo-open-deployment-20261203",
+    "source": "Amazon FMR",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "开放模型与部署成本",
+    "tags": [
+      "开放模型与部署成本"
+    ],
+    "date": "2026-12-01",
+    "time": "12月01日 · 原始资料日期",
+    "title": "Ergo开放权重：每步只用部分参数，部署仍要装下整套专家",
+    "summary": "Amazon于12月1日发布并开放Ergo权重，本期补充收录。它面向编程和长任务，采用多个“专家”子网络：总计1.1万亿参数，每生成一个词元只调用其中约550亿。这样能减少每一步的计算量，但自建服务仍需为整套权重安排存储和运行资源。\n\n这一差别在下载量上很直观：默认MXFP4压缩权重为626 GB，BF16版本为2.22 TB；官方已给出SGLang和vLLM的运行支持。团队因此可以选择托管接口，也可以自行部署或微调，而不是只根据“激活550亿参数”估计机器需求。\n\nAmazon还披露，预训练在GPU集群上完成，后训练使用包括Trainium在内的多种加速器。Bedrock标准服务报告每秒输出超过400词元；2200词元的Turbo模式仍为有限预览。本版只接收文本，部署选型还要对照自己的任务成功率与完整耗时。",
+    "body": "模型支持约100万词元上下文，最大输出约12.8万。官方统一表中DeepSWE一次尝试成功率为74.2%，Kimi K3.1 Pro为77.9%；不能把“美国开放权重模型领先”缩写成所有模型第一。模型使用专门的Amazon Ergo Open-Weights License，具体使用条件见仓库许可。",
+    "detailLabel": "权重规格与编程评测",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://www.aboutamazon.com/amazon-ergo"
+      },
+      {
+        "label": "模型卡、权重与许可入口",
+        "url": "https://huggingface.co/Amazon-FMR/Ergo"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "通过公开Reddit页面读到自述为AWS员工的原帖及两条回复；回复未提供新增实践信息，未摘录。",
+    "highlights": {
+      "summary": [
+        "自建服务仍需为整套权重安排存储和运行资源"
+      ]
+    },
+    "issueDate": "2026-12-03"
+  },
+  {
+    "id": "aws-c2-real-reproduction-20261203",
+    "source": "AWS",
+    "avatar": "A",
+    "avatarClass": "openai",
+    "channel": "official",
+    "evidence": "官方工程记录",
+    "kind": "official",
+    "topic": "代码验证与失败复盘",
+    "tags": [
+      "代码验证与失败复盘"
+    ],
+    "date": "2026-11-30",
+    "time": "11月30日 · 原始资料日期",
+    "title": "AI怀疑有bug之后，Project C2还要在真实实现里把它触发出来",
+    "summary": "AWS于11月30日披露Project C2，本期补读。它先让模型阅读代码和文档，整理程序应当遵守的规则，再配合数学推理工具检查实现。发现不一致时，系统还要生成测试，在实际代码里触发问题，区分真实缺陷与模型理解错了需求。\n\n原文给出一个数据库例子：写日志后要求系统把数据保存到磁盘；失败就禁止后续写入。后台重试成功后，程序清除了错误标记，但这次成功可能只保证后来的新数据已保存，第一次失败的数据仍会丢失。重启时，缺口才显现出来。\n\nAWS报告在22个开源项目中找到800多个问题，并向维护者提交复现材料和修复。服务目前只向部分客户开放。它给代码审查带来的实际变化，是让“看起来有问题”继续走到可执行的反例，而不是把模型的判断直接当成已确认缺陷。",
+    "body": "报道作者为AWS的Marc Brooker与Soonho Kong。数据库案例未公开项目名称，本期不猜测具体产品；800多个问题是公司披露的汇总数量。",
+    "detailLabel": "问题范围与开放方式",
+    "links": [
+      {
+        "label": "原文与具体条件",
+        "url": "https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss"
+      }
+    ],
+    "images": [],
+    "comments": [],
+    "commentStatus": "未取得有额外信息的评论。",
+    "highlights": {
+      "summary": [
+        "在实际代码里触发问题"
+      ]
+    },
+    "issueDate": "2026-12-03"
+  },
+  {
     "id": "cuga-inspect-tool-results-20261202",
     "source": "IBM Research",
     "avatar": "I",
@@ -6846,6 +7056,16 @@ window.FEED_DATA = [
 ];
 window.FEED_ISSUES = [
   {
+    "date": "2026-12-03",
+    "edition": 33,
+    "title": "把模型的判断接回真实业务",
+    "intro": "本期看三类实际连接：推荐内容怎样接上库存，语音理解怎样落实到工具参数，代码疑点怎样变成可复现的测试。另收录浏览器助手的异步训练和Ergo部署信息；研究案例追问，助手的等待与记忆整理该由谁决定。",
+    "coverage": "北京时间：优先检查12月2日10:01上次成功更新后至本期实际更新时间的内容，收录三项12月2日发布，并补读12月1日Ergo与11月30日Project C2。小红书已读正文及4条评论；X搜索为空，Reddit通过公开网页补读。脉脉、播客、国内公司一线实践与招聘本期覆盖不足。",
+    "question": "模型已经会做一项工作后，哪些失败来自模型能力，哪些来自数据、工具或执行规则没有接好？",
+    "id": "2026-12-03",
+    "count": 5
+  },
+  {
     "date": "2026-12-02",
     "edition": 32,
     "title": "把训练、工具调用和审查中的问题拆开看",
@@ -7165,19 +7385,88 @@ window.FEED_ISSUES = [
   }
 ];
 window.FEED_META = {
-  "updatedAt": "2026-12-02T10:01:03+08:00",
+  "updatedAt": "2026-12-03T08:31:04+08:00",
   "schedule": "每天北京时间 07:00 开始整理",
-  "latestDate": "2026-12-02",
-  "latestId": "2026-12-02"
+  "latestDate": "2026-12-03",
+  "latestId": "2026-12-03"
 };
 window.LEARNING_DATA = {
   "sourceProject": "每日 AI 新闻 / 拾知",
   "importedOn": "2026-10-31",
   "featured": [
-    "brr-change-merge-partners",
-    "multiverse-ask-missing-quantity"
+    "freehand-control-wait-memory",
+    "brr-change-merge-partners"
   ],
   "entries": [
+    {
+      "id": "freehand-control-wait-memory",
+      "cat": "ai",
+      "topic": "助手运行方式与推理成本",
+      "symbol": "⌛",
+      "method": "Freehand",
+      "year": "2026 · 12月1日首次公开",
+      "publishedOn": "2026-12-01",
+      "addedOn": "2026-12-03",
+      "classic": false,
+      "time": 5,
+      "title": "长计算还没结束，助手为什么反复花钱问“好了没有”？",
+      "desc": "Freehand把命令等待和上下文整理交给模型，比较同一模型的不同运行方式。",
+      "lead": "一个计算需要几分钟，但助手的工具每30秒就返回，模型可能不断查看进度。每查看一次，都可能重新读取越来越长的对话，再决定继续等待。Freehand研究的正是这类运行开销：它让模型自己设置单次命令的等待时间，也允许模型整理当前对话记录。\n\n系统提供一个执行命令的bash工具、一份可编辑的对话文件，以及每轮的词元、费用和时间统计。模型可以把已经完成的小任务写成简短记录，删去不再需要的大段输出；权限和隔离则需要运行环境另外提供。它没有增加模型训练，改变的是模型推理时怎样执行任务。\n\n在同一GPT-6-astra、高推理设置的Agents’ Last Exam测试中，保留其他流程、把自主整理改回接近上下文上限时自动压缩，平均费用从1.92美元升至2.28美元，准确率没有显著变化。这组实验支持的是自主整理能减少一部分长任务开销，而不是“工具越少一定越聪明”。",
+      "insight": "先确定开销来自重复等待、冗余上下文还是任务本身，再决定应该交还哪一种控制。",
+      "steps": [
+        [
+          "让等待适应任务",
+          "模型通过命令参数决定本次等待多久，也可以后台运行；不必每次工具提前返回后都重新调用模型。"
+        ],
+        [
+          "让记录有取舍",
+          "对话以文件形式暴露，模型在完成小阶段后压缩旧输出；状态行让它看到已用费用、时间和上下文。"
+        ],
+        [
+          "保持比较条件",
+          "自主整理的对照在同一个Freehand循环内进行，ALE运行三轮。论文另有整体系统比较，不能把整体优势全部归给记忆整理。"
+        ]
+      ],
+      "example": {
+        "label": "原文实测",
+        "title": "一次长任务中的反复查看",
+        "text": "论文的ctr-optimization轨迹中，固定30秒工具导致334次进度查询；Freehand按工作量设置等待，一次等待最长24分钟。这是作者选出的单任务运行记录，用来说明开销来源，不是所有任务的平均表现。"
+      },
+      "evidence": "原论文5.2节为同循环对照，5.4节为具体轨迹；首次提交为2026年12月1日。项目代码同时公开。",
+      "limits": "在论文测试的较低能力模型上，原有完整框架反而更准确。当前开源软件为Alpha，未自带沙箱；实验的隔离环境与直接在个人电脑运行不同。",
+      "transfer": "推理研究可以在固定模型和任务下，分别测量等待策略与上下文整理，记录成功率、总输入量、费用和完整任务时间。",
+      "counter": {
+        "q": "节省是不是来自训练出一个更小的模型？",
+        "a": "不是。这里没有改权重，而是减少推理过程中重复读历史、查看进度等开销。"
+      },
+      "sources": [
+        [
+          "论文方法与受控比较",
+          "https://arxiv.org/html/2612.02442v1"
+        ],
+        [
+          "首次公开日期",
+          "https://arxiv.org/abs/2612.02442"
+        ],
+        [
+          "作者代码与运行边界",
+          "https://github.com/microsoft/FreeHand"
+        ]
+      ],
+      "images": [
+        {
+          "src": "assets/2026-12-03/freehand-method.png",
+          "alt": "Freehand与固定工具及自动压缩框架的比较",
+          "caption": "论文图2：右侧由模型设置命令等待时间、整理自己的上下文；图示不代表软件自带运行隔离。",
+          "credit": "Freehand作者团队",
+          "sourceUrl": "https://arxiv.org/html/2612.02442v1",
+          "originalUrl": "https://arxiv.org/html/2612.02442v1/fig2_method.png",
+          "placement": "details",
+          "width": 1250,
+          "height": 427
+        }
+      ]
+    },
     {
       "id": "brr-change-merge-partners",
       "cat": "merge",
